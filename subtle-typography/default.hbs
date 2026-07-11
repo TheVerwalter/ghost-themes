@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{meta_title}}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="{{asset "css/variables.css"}}" />
+    <link rel="stylesheet" type="text/css" href="{{asset "css/screen.css"}}" />
+
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    <div class="site-wrapper">
+        <aside class="site-sidebar">
+            <div class="sidebar-inner">
+                <a class="site-logo" href="{{@site.url}}">
+                    {{#if @site.logo}}
+                        <img src="{{@site.logo}}" alt="{{@site.title}}" />
+                    {{else}}
+                        {{@site.title}}
+                    {{/if}}
+                </a>
+                {{#if @site.description}}
+                    <p class="site-description">{{@site.description}}</p>
+                {{/if}}
+
+                {{#if @site.navigation}}
+                    <nav class="site-nav">
+                        {{navigation}}
+                    </nav>
+                {{/if}}
+
+                <footer class="site-footer">
+                    &copy; {{date format="YYYY"}} <a href="{{@site.url}}">{{@site.title}}</a><br/>
+                    Powered by <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a>
+                </footer>
+            </div>
+        </aside>
+
+        <main class="site-main">
+            {{{body}}}
+        </main>
+    </div>
+    {{ghost_foot}}
+</body>
+</html>

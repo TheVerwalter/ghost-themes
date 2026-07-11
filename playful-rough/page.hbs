@@ -1,0 +1,23 @@
+{{!< default}}
+
+<main class="site-main">
+    {{#post}}
+        <article class="{{post_class}}">
+            {{#match @page.show_title_and_feature_image}}
+                <header class="post-header">
+                    <h1 class="post-title">{{title}}</h1>
+                </header>
+
+                {{#if feature_image}}
+                    <figure class="post-feature-image">
+                        <img src="{{feature_image}}" alt="{{title}}" />
+                    </figure>
+                {{/if}}
+            {{/match}}
+
+            <section class="post-content">
+                {{content}}
+            </section>
+        </article>
+    {{/post}}
+</main>

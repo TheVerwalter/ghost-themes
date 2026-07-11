@@ -1,0 +1,20 @@
+{
+  "name": "slowandcalm",
+  "description": "A refined, minimalist IndieWeb-inspired theme for Ghost",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "author": {
+    "name": "Fabi",
+    "email": "TheVerwalter@users.noreply.github.com"
+  },
+  "config": {
+    "posts_per_page": 20,
+    "card_assets": true
+  },
+  "license": "MIT",
+  "keywords": [
+    "ghost-theme"
+  ]
+}

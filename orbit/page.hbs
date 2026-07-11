@@ -1,0 +1,30 @@
+{{!< default}}
+
+{{#post}}
+<article class="card page-single {{post_class}}">
+    {{#match @page.show_title_and_feature_image}}
+    {{#if feature_image}}
+        <figure class="single-image-wrapper" style="margin:0; border-bottom: 1px solid var(--color-border);">
+            <img class="single-image" srcset="{{img_url feature_image size="s"}} 300w,
+                        {{img_url feature_image size="m"}} 600w,
+                        {{img_url feature_image size="l"}} 1000w,
+                        {{img_url feature_image size="xl"}} 2000w"
+                 sizes="(min-width: 1400px) 1000px, 92vw"
+                 src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" style="width:100%; max-height: 500px; object-fit: cover;" />
+        </figure>
+    {{/if}}
+    {{/match}}
+
+    <div class="single-content">
+        {{#match @page.show_title_and_feature_image}}
+        <div class="single-header">
+            <h1 class="single-title">{{title}}</h1>
+        </div>
+        {{/match}}
+
+        <div class="gh-content">
+            {{content}}
+        </div>
+    </div>
+</article>
+{{/post}}

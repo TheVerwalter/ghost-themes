@@ -1,0 +1,52 @@
+{{!< default}}
+
+{{#post}}
+<article class="card post-single {{post_class}}">
+    {{#if feature_image}}
+        <figure class="single-image-wrapper" style="margin:0; border-bottom: 1px solid var(--color-border);">
+            <img class="single-image" srcset="{{img_url feature_image size="s"}} 300w,
+                        {{img_url feature_image size="m"}} 600w,
+                        {{img_url feature_image size="l"}} 1000w,
+                        {{img_url feature_image size="xl"}} 2000w"
+                 sizes="(min-width: 1400px) 1000px, 92vw"
+                 src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" style="width:100%; max-height: 500px; object-fit: cover;" />
+            {{#if feature_image_caption}}
+                <figcaption style="padding: 10px; font-size: 13px; color: var(--color-text-secondary); text-align: center;">{{feature_image_caption}}</figcaption>
+            {{/if}}
+        </figure>
+    {{/if}}
+
+    <div class="single-content">
+        <div class="single-header">
+            <h1 class="single-title">{{title}}</h1>
+            <div class="single-meta">
+                <time datetime="{{date format="YYYY-MM-DD"}}">Published on {{date format="MMMM DD, YYYY"}}</time>
+                <span class="meta-separator">•</span>
+                <span>{{reading_time}}</span>
+                {{#has tag="count:>0"}}
+                    <span class="meta-separator">•</span>
+                    <span class="tags">{{tags separator=", "}}</span>
+                {{/has}}
+            </div>
+        </div>
+
+        <div class="gh-content">
+            {{content}}
+        </div>
+
+        <div class="single-footer" style="margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--color-border);">
+            <button class="share-btn" data-url="{{url absolute="true"}}" style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-text-secondary);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                Share this post
+            </button>
+        </div>
+    </div>
+
+    {{#if comments}}
+        <section class="single-comments" id="comments" style="padding: 0 var(--space-xl) var(--space-xl);">
+            <h2 class="comments-title" style="margin-bottom: 20px;">Discussion</h2>
+            {{comments}}
+        </section>
+    {{/if}}
+</article>
+{{/post}}

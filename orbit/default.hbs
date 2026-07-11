@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{meta_title}}</title>
+
+    <link rel="stylesheet" type="text/css" href="{{asset "css/screen.css"}}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    <div class="site-wrapper">
+        <aside class="sidebar-left">
+            <div class="card nav-card">
+                <header class="site-header">
+                    <a class="site-logo" href="{{@site.url}}">
+                        {{#if @site.logo}}
+                            <img src="{{@site.logo}}" alt="{{@site.title}}" />
+                        {{/if}}
+                        {{@site.title}}
+                    </a>
+                </header>
+
+                <nav class="site-nav">
+                    {{navigation}}
+                    {{#if @member}}
+                        <a class="nav-item" href="#/portal/account" data-portal="account">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Account
+                        </a>
+                    {{else}}
+                        <a class="nav-item signin" href="#/portal/signin" data-portal="signin">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                            Sign In
+                        </a>
+                    {{/if}}
+                </nav>
+
+                <div class="theme-toggle-wrapper">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                        <svg class="icon-light" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="icon-light">Toggle Dark</span>
+
+                        <svg class="icon-dark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        <span class="icon-dark">Toggle Light</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {{{body}}}
+        </main>
+
+        <aside class="sidebar-right">
+            <!-- Profile Card -->
+            <div class="card profile-card">
+                <div class="profile-cover">
+                    {{#if @site.cover_image}}
+                        <img src="{{@site.cover_image}}" alt="" />
+                    {{/if}}
+                </div>
+                <div class="profile-avatar">
+                    {{#if @site.logo}}
+                        <img src="{{@site.logo}}" alt="{{@site.title}}" />
+                    {{else}}
+                        <img src="{{asset "images/default-avatar.png"}}" alt="{{@site.title}}" />
+                    {{/if}}
+                </div>
+                <div class="profile-info">
+                    <h2 class="profile-name">{{@site.title}}</h2>
+                    <p class="profile-role">Personal Blog</p>
+                    <p class="profile-bio">{{@site.description}}</p>
+                    <div class="profile-location">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Internet
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tags Widget like "What I'm doing right now" -->
+            <div class="card widget">
+                <div class="widget-title">Content Topics</div>
+                {{#get "tags" limit="3" include="count.posts" order="count.posts desc"}}
+                    <ul class="widget-list">
+                        {{#foreach tags}}
+                            <li>
+                                <span class="list-num">{{@number}}</span>
+                                <div class="list-content">
+                                    <strong><a href="{{url}}">{{name}}</a></strong> <br>
+                                    <span style="color:var(--color-text-secondary);font-size:12px;">{{count.posts}} posts related to this topic</span>
+                                </div>
+                            </li>
+                        {{/foreach}}
+                    </ul>
+                {{/get}}
+            </div>
+        </aside>
+    </div>
+
+    <script src="{{asset "js/main.js"}}"></script>
+    {{ghost_foot}}
+</body>
+</html>

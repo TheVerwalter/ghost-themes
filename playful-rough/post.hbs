@@ -1,0 +1,28 @@
+{{!< default}}
+
+<main class="site-main">
+    {{#post}}
+        <article class="{{post_class}}">
+            <header class="post-header">
+                <h1 class="post-title">{{title}}</h1>
+                <section class="post-meta">
+                    <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD. MMMM YYYY"}}</time>
+                    {{#if primary_tag}}
+                        <span class="post-sep"> / </span>
+                        <a href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+                    {{/if}}
+                </section>
+            </header>
+
+            {{#if feature_image}}
+                <figure class="post-feature-image">
+                    <img src="{{feature_image}}" alt="{{title}}" />
+                </figure>
+            {{/if}}
+
+            <section class="post-content">
+                {{content}}
+            </section>
+        </article>
+    {{/post}}
+</main>

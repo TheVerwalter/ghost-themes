@@ -1,0 +1,21 @@
+{{!< default}}
+
+{{#post}}
+<article class="page">
+  {{#match @page.show_title_and_feature_image}}
+  <header style="margin-bottom: 2rem; border-bottom: 2px solid #aaa; padding-bottom: 1rem;">
+    <h1 style="font-size: 28px; font-weight: 700; margin: 0 0 0.5rem; letter-spacing: -0.5px; color: #111;">{{title}}</h1>
+  </header>
+
+  {{#if feature_image}}
+  <figure style="margin: 0 0 2rem;">
+      <img src="{{img_url feature_image size="m"}}" alt="{{title}}" style="max-width: 100%; height: auto; border: 1px solid #ddd; box-shadow: 2px 2px 0px rgba(0,0,0,0.1);" />
+  </figure>
+  {{/if}}
+  {{/match}}
+
+  <div class="gh-content">
+    {{content}}
+  </div>
+</article>
+{{/post}}

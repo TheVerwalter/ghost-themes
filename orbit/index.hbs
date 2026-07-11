@@ -1,0 +1,62 @@
+{{!< default}}
+
+<header class="feed-header">
+    {{#is "tag"}}
+        Tag: {{tag.name}}
+    {{else}}
+        Recent Posts
+    {{/is}}
+</header>
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <div class="post-timeline-item">
+            <div class="timeline-date">
+                <span class="day">{{date format="DD"}}</span>
+                <span class="month">{{date format="MMM"}}</span>
+            </div>
+
+            <article class="card post-card {{post_class}}">
+                {{#if feature_image}}
+                    <a href="{{url}}" class="post-card-image-wrapper">
+                        <img class="post-card-image" srcset="{{img_url feature_image size="s"}} 300w,
+                                    {{img_url feature_image size="m"}} 600w,
+                                    {{img_url feature_image size="l"}} 1000w"
+                             sizes="(max-width: 1000px) 400px, 800px"
+                             src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
+                    </a>
+                {{/if}}
+
+                <div class="post-card-content">
+                    <a href="{{url}}">
+                        <h2 class="post-card-title">{{title}}</h2>
+                    </a>
+
+                    {{#if custom_excerpt}}
+                        <p class="post-card-excerpt">{{custom_excerpt}}</p>
+                    {{else}}
+                        <p class="post-card-excerpt">{{excerpt words="30"}}...</p>
+                    {{/if}}
+
+                    <div class="post-card-meta">
+                        {{#has tag="count:>0"}}
+                            <span class="meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                                {{tags limit="1"}}
+                            </span>
+                        {{/has}}
+
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            {{reading_time}}
+                        </span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    {{/foreach}}
+</div>
+
+<div class="pagination-wrapper">
+    {{pagination}}
+</div>

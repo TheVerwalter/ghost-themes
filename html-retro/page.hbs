@@ -1,0 +1,16 @@
+{{!< default}}
+
+{{#post}}
+<article class="page {{post_class}}">
+    {{#match @page.show_title_and_feature_image}}
+    <header class="page-header">
+        <h1 class="page-title">{{title}}</h1>
+        <hr>
+    </header>
+    {{/match}}
+
+    <div class="page-content">
+        {{content}}
+    </div>
+</article>
+{{/post}}

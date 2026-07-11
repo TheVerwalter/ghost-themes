@@ -1,0 +1,30 @@
+{{!< default}}
+
+<div class="post-feed">
+    <table width="100%" border="1" cellspacing="0" cellpadding="5" class="post-table">
+        <thead>
+            <tr>
+                <th width="15%">DATE</th>
+                <th width="85%">ENTRY</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#foreach posts}}
+            <tr>
+                <td valign="top" class="post-date">
+                    <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time>
+                </td>
+                <td valign="top">
+                    <h2 class="post-title"><a href="{{url}}">{{title}}</a></h2>
+                    <p class="post-excerpt">{{excerpt words="33"}}... <a class="read-more" href="{{url}}">[Read]</a></p>
+                    {{#if tags}}
+                        <p class="post-tags">Tags: {{tags separator=", "}}</p>
+                    {{/if}}
+                </td>
+            </tr>
+            {{/foreach}}
+        </tbody>
+    </table>
+</div>
+
+{{pagination}}

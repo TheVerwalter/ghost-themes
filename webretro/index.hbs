@@ -1,0 +1,27 @@
+{{!< default}}
+
+<div class="post-feed">
+    {{#foreach posts}}
+      {{^has tag="bookmark"}}
+      {{^has tag="bookmarks"}}
+      {{^has tag="#translation"}}
+      {{^has tag="translation"}}
+        <div class="post-card" style="margin-bottom: 1.25rem;">
+          <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 0.15rem; line-height: 1.3;">
+            <a href="{{url}}">{{title}}</a>
+          </h2>
+          <div class="meta" style="font-size: 13px; color: #888;">
+            {{date format="D. MMMM YYYY"}}
+            {{#if primary_tag}}
+                &middot; {{primary_tag.name}}
+            {{/if}}
+          </div>
+        </div>
+      {{/has}}
+      {{/has}}
+      {{/has}}
+      {{/has}}
+    {{/foreach}}
+</div>
+
+{{pagination}}

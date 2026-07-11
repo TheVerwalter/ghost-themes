@@ -1,0 +1,30 @@
+{{!< default}}
+{{!-- The tag above means: insert everything in this file into the {body} of the default.hbs template --}}
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <article class="post-card {{post_class}}">
+            <a class="post-card-link" href="{{url}}">
+                <div class="post-card-content">
+                    {{#if primary_tag}}
+                        <span class="post-card-tags">{{primary_tag.name}}</span>
+                    {{/if}}
+                    <h2 class="post-card-title">{{title}}</h2>
+                    <section class="post-card-excerpt">
+                        <p>{{excerpt words="33"}}&hellip;</p>
+                    </section>
+                    <footer class="post-card-meta">
+                        <div class="post-card-byline-content">
+                            <span class="post-card-byline-date">
+                                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+                                <span class="bull">&bull;</span> {{reading_time}}
+                            </span>
+                        </div>
+                    </footer>
+                </div>
+            </a>
+        </article>
+    {{/foreach}}
+</div>
+
+{{pagination}}

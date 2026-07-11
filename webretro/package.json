@@ -1,0 +1,20 @@
+{
+  "name": "webretro",
+  "description": "A subtle, retro-inspired theme with custom cursor and animated blur background.",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Fabi",
+    "email": "TheVerwalter@users.noreply.github.com"
+  },
+  "config": {
+    "posts_per_page": 20,
+    "card_assets": true
+  },
+  "keywords": [
+    "ghost-theme"
+  ]
+}

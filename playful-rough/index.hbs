@@ -1,0 +1,24 @@
+{{!< default}}
+
+<div class="inner">
+    <div class="post-feed">
+        {{#foreach posts}}
+            <article class="post-card {{post_class}}">
+                <a class="post-card-link" href="{{url}}">
+                    {{#if primary_tag}}
+                        <span class="post-card-tag">{{primary_tag.name}}</span>
+                    {{/if}}
+                    <h2 class="post-card-title">{{title}}</h2>
+                    <section class="post-card-excerpt">
+                        <p>{{excerpt words="30"}}...</p>
+                    </section>
+                    <footer class="post-card-meta">
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD. MMMM YYYY"}}</time>
+                    </footer>
+                </a>
+            </article>
+        {{/foreach}}
+    </div>
+
+    {{pagination}}
+</div>

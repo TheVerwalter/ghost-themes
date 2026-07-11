@@ -1,0 +1,22 @@
+{{!< default}}
+
+<header class="page-header">
+    <h1 class="page-title">IndieWeb Posts</h1>
+</header>
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <article class="post-card {{post_class}}">
+            <time class="post-date" datetime="{{date format='YYYY-MM-DD'}}">
+                <span class="date-day">{{date format="DD"}}</span>
+                <span class="date-month">{{date format="MMM"}}</span>
+                <span class="date-year">{{date format="YYYY"}}</span>
+            </time>
+            <h2 class="post-title">
+                <a href="{{url}}">{{title}}</a>
+            </h2>
+        </article>
+    {{/foreach}}
+</div>
+
+{{pagination}}

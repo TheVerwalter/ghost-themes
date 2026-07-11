@@ -1,0 +1,23 @@
+{{!< default}}
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <article class="feed-item {{post_class}}">
+            <time class="feed-item-date" datetime="{{date format="YYYY-MM-DD"}}">
+                <span class="day">{{date format="DD"}}</span>
+                <span class="month">{{date format="MMM"}}</span>
+                <span class="year">{{date format="YYYY"}}</span>
+            </time>
+            <div class="feed-item-content">
+                <h2 class="feed-item-title"><a href="{{url}}">{{title}}</a></h2>
+                {{#if primary_tag}}
+                    <span class="feed-item-tag">{{primary_tag.name}}</span>
+                {{/if}}
+            </div>
+        </article>
+    {{/foreach}}
+</div>
+
+<div class="pagination-wrapper">
+    {{pagination}}
+</div>

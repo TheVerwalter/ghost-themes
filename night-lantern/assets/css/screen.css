@@ -1,0 +1,307 @@
+/* CSS Variables for Night Lantern Theme */
+:root {
+    --color-bg-deep: #020205;
+    --color-text-main: #e2e2ec;
+    --color-text-muted: #8b8e9f;
+    --color-accent: #ffb75e;
+    --color-accent-glow: rgba(255, 183, 94, 0.4);
+
+    --font-heading: var(--gh-font-heading, 'Cormorant Garamond', serif);
+    --font-body: var(--gh-font-body, 'Outfit', sans-serif);
+
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+}
+
+/* Base Reset & Typography */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-deep);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-weight: 300;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    color: #fff;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+/* Background Atmosphere (Stars & Lantern) */
+#star-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+}
+
+#lantern-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--color-accent-glow) 0%, rgba(255,183,94,0.05) 40%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    animation: lanternHum 4s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+}
+
+@keyframes lanternHum {
+    0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.95); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* Layout */
+.site-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.site-header {
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+    text-align: center;
+}
+
+.site-nav-logo a, .site-nav-logo {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #fff;
+    margin-bottom: var(--spacing-xs);
+    display: block;
+}
+
+.site-description {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+}
+
+.site-nav {
+    margin-top: var(--spacing-md);
+}
+
+.site-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.site-nav a {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.site-nav a:hover {
+    color: var(--color-accent);
+}
+
+/* Main Content Area */
+.site-main {
+    flex-grow: 1;
+    padding: var(--spacing-md) 0 var(--spacing-xl);
+}
+
+/* Post Feed */
+.post-feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.post-card {
+    background: transparent;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.post-card:last-child {
+    border-bottom: none;
+}
+
+.post-card:hover {
+    transform: translateY(-4px);
+}
+
+.post-card-tags {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-xs);
+    display: block;
+}
+
+.post-card-title {
+    font-size: 2.2rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.post-card-excerpt p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.post-card-meta {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+}
+
+/* Single Post */
+.post-full-header {
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.post-full-title {
+    font-size: 3.5rem;
+    margin-top: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.1;
+}
+
+.post-full-custom-excerpt {
+    font-size: 1.4rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-heading);
+    font-style: italic;
+}
+
+.post-full-image {
+    margin: 0 -10vw var(--spacing-lg);
+    position: relative;
+}
+
+.post-full-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.post-full-image figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-xs);
+}
+
+.post-content {
+    font-size: 1.15rem;
+}
+
+.post-content p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.post-content h2, .post-content h3 {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.post-content blockquote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: var(--spacing-md);
+    margin: var(--spacing-md) 0;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #fff;
+}
+
+/* Footer */
+.site-footer {
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.site-footer-nav {
+    margin-top: var(--spacing-xs);
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.site-footer a {
+    color: var(--color-text-muted);
+}
+
+.site-footer a:hover {
+    color: var(--color-accent);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .post-full-title {
+        font-size: 2.5rem;
+    }
+    .post-full-image {
+        margin: 0 -var(--spacing-md) var(--spacing-lg);
+    }
+}
+
+/* Ghost editor wide and full-width content cards */
+.kg-width-wide {
+    width: min(1200px, 90vw);
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+
+.kg-width-full {
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+}

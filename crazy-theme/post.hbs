@@ -1,0 +1,36 @@
+{{!< default}}
+
+<article class="post-single {{post_class}}">
+    {{#post}}
+    <header class="post-header">
+        <h1 class="post-title">> {{title}}</h1>
+        <div class="post-meta-bar">
+            {{#primary_author}}
+            <span class="meta-item">AUTHOR: <a href="{{url}}">{{name}}</a></span>
+            {{/primary_author}}
+            <span class="meta-item">DATE: <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD.MM.YYYY"}}</time></span>
+            {{#if tags}}
+            <span class="meta-item">TAGS: {{tags separator=" / "}}</span>
+            {{/if}}
+            <span class="meta-item">READ_TIME: {{reading_time}}</span>
+        </div>
+    </header>
+
+    {{#if feature_image}}
+    <figure class="post-feature-image">
+        <img src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
+    </figure>
+    {{/if}}
+
+    <div class="post-content">
+        {{content}}
+    </div>
+
+    <footer class="post-footer">
+        <div class="post-share">
+            SYS.SHARE_MODULE // <a href="https://twitter.com/intent/tweet?text={{encode title}}&amp;url={{url absolute="true"}}" target="_blank" rel="noopener">X.COM</a> //
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{url absolute="true"}}" target="_blank" rel="noopener">FB</a>
+        </div>
+    </footer>
+    {{/post}}
+</article>

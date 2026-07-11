@@ -1,0 +1,20 @@
+{
+  "name": "playful-rough",
+  "description": "A playful, rough, realistically textured Ghost theme with clear contours.",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Fabi",
+    "email": "TheVerwalter@users.noreply.github.com"
+  },
+  "keywords": [
+    "ghost-theme"
+  ],
+  "config": {
+    "posts_per_page": 10,
+    "card_assets": true
+  }
+}

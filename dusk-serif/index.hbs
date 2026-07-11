@@ -1,0 +1,52 @@
+{{!< default}}
+
+<div class="index-header">
+    {{#if @site.description}}
+        <p class="index-description">{{@site.description}}</p>
+    {{/if}}
+</div>
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <article class="post-card {{post_class}}" style="animation-delay: {{@number}}00ms">
+            <a class="post-card-link" href="{{url}}">
+                {{#if feature_image}}
+                    <div class="post-card-image-wrap">
+                        <img class="post-card-image"
+                             srcset="{{img_url feature_image size="s"}} 300w,
+                                     {{img_url feature_image size="m"}} 600w,
+                                     {{img_url feature_image size="l"}} 1000w"
+                             sizes="(max-width: 700px) 100vw, 600px"
+                             src="{{img_url feature_image size="m"}}"
+                             alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                             loading="lazy" />
+                    </div>
+                {{/if}}
+
+                <div class="post-card-body">
+                    <div class="post-card-meta-top">
+                        {{#if primary_tag}}
+                            <span class="post-card-tag">{{primary_tag.name}}</span>
+                            <span class="meta-dot">&middot;</span>
+                        {{/if}}
+                        <time class="post-card-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D. MMM YYYY"}}</time>
+                    </div>
+
+                    <h2 class="post-card-title">{{title}}</h2>
+
+                    {{#if custom_excerpt}}
+                        <p class="post-card-excerpt">{{custom_excerpt}}</p>
+                    {{else}}
+                        <p class="post-card-excerpt">{{excerpt words="28"}}</p>
+                    {{/if}}
+
+                    <div class="post-card-footer">
+                        <span class="reading-time">{{reading_time}}</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+    {{/foreach}}
+</div>
+
+{{pagination}}

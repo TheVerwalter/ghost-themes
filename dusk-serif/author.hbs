@@ -1,0 +1,51 @@
+{{!< default}}
+
+<div class="archive-header author-header">
+    {{#author}}
+        {{#if profile_image}}
+            <img class="author-archive-avatar" src="{{profile_image}}" alt="{{name}}" />
+        {{/if}}
+        <h1 class="archive-title">{{name}}</h1>
+        {{#if bio}}
+            <p class="archive-description">{{bio}}</p>
+        {{/if}}
+        <div class="author-links">
+            {{#if website}}
+                <a href="{{website}}" target="_blank" rel="noopener">Website</a>
+            {{/if}}
+            {{#if twitter}}
+                <a href="{{social_url type="twitter"}}" target="_blank" rel="noopener">Twitter</a>
+            {{/if}}
+        </div>
+    {{/author}}
+</div>
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <article class="post-card {{post_class}}" style="animation-delay: {{@number}}00ms">
+            <a class="post-card-link" href="{{url}}">
+                {{#if feature_image}}
+                    <div class="post-card-image-wrap">
+                        <img class="post-card-image"
+                             src="{{img_url feature_image size="m"}}"
+                             alt="{{title}}"
+                             loading="lazy" />
+                    </div>
+                {{/if}}
+                <div class="post-card-body">
+                    <div class="post-card-meta-top">
+                        {{#if primary_tag}}
+                            <span class="post-card-tag">{{primary_tag.name}}</span>
+                            <span class="meta-dot">&middot;</span>
+                        {{/if}}
+                        <time class="post-card-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D. MMM YYYY"}}</time>
+                    </div>
+                    <h2 class="post-card-title">{{title}}</h2>
+                    <p class="post-card-excerpt">{{excerpt words="28"}}</p>
+                </div>
+            </a>
+        </article>
+    {{/foreach}}
+</div>
+
+{{pagination}}

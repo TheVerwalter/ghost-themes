@@ -1,0 +1,100 @@
+{{!< default}}
+
+<div class="card profile-card" style="margin-bottom: var(--space-xl);">
+    {{#author}}
+        <div class="profile-cover">
+            {{#if cover_image}}
+                <img src="{{cover_image}}" alt="" />
+            {{/if}}
+        </div>
+        <div class="profile-avatar" style="width: 120px; height: 120px; margin-top: -60px;">
+            {{#if profile_image}}
+                <img src="{{profile_image}}" alt="{{name}}" />
+            {{else}}
+                <img src="{{asset "images/default-avatar.png"}}" alt="{{name}}" />
+            {{/if}}
+        </div>
+        <div class="profile-info" style="padding-top: 10px;">
+            <h1 class="profile-name" style="font-size: 24px;">{{name}}</h1>
+            {{#if location}}
+                <p class="profile-role" style="display: flex; justify-content: center; gap: 4px; align-items: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{location}}
+                </p>
+            {{/if}}
+
+            {{#if bio}}
+                <p class="profile-bio">{{bio}}</p>
+            {{/if}}
+
+            <div class="profile-location" style="margin-top: var(--space-md); border-top: none; padding-top: 0; justify-content: center; gap: 16px;">
+                {{#if website}}
+                    <a href="{{website}}" target="_blank" rel="noopener">Website</a>
+                {{/if}}
+                {{#if twitter}}
+                    <a href="{{social_url type="twitter"}}" target="_blank" rel="noopener">Twitter</a>
+                {{/if}}
+                {{#if facebook}}
+                    <a href="{{social_url type="facebook"}}" target="_blank" rel="noopener">Facebook</a>
+                {{/if}}
+            </div>
+        </div>
+    {{/author}}
+</div>
+
+<header class="feed-header">
+    Posts by {{#author}}{{name}}{{/author}}
+</header>
+
+<div class="post-feed">
+    {{#foreach posts}}
+        <div class="post-timeline-item">
+            <div class="timeline-date">
+                <span class="day">{{date format="DD"}}</span>
+                <span class="month">{{date format="MMM"}}</span>
+            </div>
+
+            <article class="card post-card {{post_class}}">
+                {{#if feature_image}}
+                    <a href="{{url}}" class="post-card-image-wrapper">
+                        <img class="post-card-image" srcset="{{img_url feature_image size="s"}} 300w,
+                                    {{img_url feature_image size="m"}} 600w,
+                                    {{img_url feature_image size="l"}} 1000w"
+                             sizes="(max-width: 1000px) 400px, 800px"
+                             src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
+                    </a>
+                {{/if}}
+
+                <div class="post-card-content">
+                    <a href="{{url}}">
+                        <h2 class="post-card-title">{{title}}</h2>
+                    </a>
+
+                    {{#if custom_excerpt}}
+                        <p class="post-card-excerpt">{{custom_excerpt}}</p>
+                    {{else}}
+                        <p class="post-card-excerpt">{{excerpt words="30"}}...</p>
+                    {{/if}}
+
+                    <div class="post-card-meta">
+                        {{#has tag="count:>0"}}
+                            <span class="meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                                {{tags limit="1"}}
+                            </span>
+                        {{/has}}
+
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            {{reading_time}}
+                        </span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    {{/foreach}}
+</div>
+
+<div class="pagination-wrapper">
+    {{pagination}}
+</div>

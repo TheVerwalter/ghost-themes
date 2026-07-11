@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{meta_title}}</title>
+
+    <link rel="stylesheet" href="{{asset "css/screen.css"}}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+
+  <!-- Performance optimization: Wavy lines background via pure CSS -->
+  <div class="bg-lines"></div>
+
+  <div id="wrapper">
+
+    <div id="header">
+      <h1><a href="{{@site.url}}" class="site-title">{{@site.title}}</a></h1>
+    </div>
+
+    <div id="nav">
+      {{#if @site.navigation}}
+        {{navigation}}
+      {{else}}
+        <a href="{{@site.url}}">Home</a>
+      {{/if}}
+    </div>
+
+    <hr>
+
+    <div id="layout">
+
+      <div id="main">
+        {{{body}}}
+      </div>
+
+      <div id="sidebar">
+
+        {{#get "posts" filter="featured:true+tag:-[hash-translation,translation]" limit="100" as |featured|}}
+        {{#if featured}}
+        <div class="sbox" style="background: rgba(245, 240, 230, 0.8); border-color: #ccc;">
+          <h3>Featured</h3>
+          <ul style="padding-left: 0; list-style-type: none; margin-top: 0.5rem;">
+            {{#foreach featured}}
+              <li style="margin-bottom: 0.75rem; line-height: 1.35;">
+                <a href="{{url}}" style="font-weight: 600; text-decoration: none; display: block; margin-bottom: 0.15rem;">{{title}}</a>
+              </li>
+            {{/foreach}}
+          </ul>
+        </div>
+        {{/if}}
+        {{/get}}
+
+        <div class="sbox">
+          {{#is "tag"}}
+            {{#tag}}
+            <h3>{{name}}</h3>
+            <p>{{#if description}}{{description}}{{else}}{{@site.description}}{{/if}}</p>
+            {{/tag}}
+          {{else}}
+          <h3>{{t "About"}}</h3>
+          <p>{{@site.description}}</p>
+          {{/is}}
+        </div>
+
+        <div class="sbox">
+          <h3>{{t "Tags"}}</h3>
+          <ul>
+            {{#get "tags" limit="8" filter="slug:-[blog,bookmarks,texts,hash-translation,translation]"}}
+                {{#foreach tags}}
+                    <li><a href="{{url}}">{{name}}</a></li>
+                {{/foreach}}
+            {{/get}}
+          </ul>
+        </div>
+
+        <div class="sbox">
+          <h3>{{t "Recent Posts"}}</h3>
+          <ul>
+            {{#get "posts" filter="tag:-[hash-translation,translation]" limit="5"}}
+                {{#foreach posts}}
+                    <li><a href="{{url}}">{{title}}</a></li>
+                {{/foreach}}
+            {{/get}}
+          </ul>
+        </div>
+
+        {{#if @site.secondary_navigation}}
+        <div class="sbox">
+          <h3>{{t "Links"}}</h3>
+          <ul>
+            {{navigation type="secondary"}}
+          </ul>
+        </div>
+        {{/if}}
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div id="footer">
+      &copy; {{date format="YYYY"}} <a href="{{@site.url}}">{{@site.title}}</a> &middot;
+      {{#if @site.secondary_navigation}}
+        {{navigation type="secondary"}} &middot;
+      {{/if}}
+      <a href="{{@site.url}}/rss/">RSS</a> &middot;
+      Cursor by <a href="http://www.rw-designer.com/cursor-set/rw-blue-silver" target="_blank" rel="noopener">Vlasta</a><br>
+      Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a>
+    </div>
+
+  </div>
+
+  {{ghost_foot}}
+</body>
+</html>

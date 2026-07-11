@@ -1,0 +1,29 @@
+{{!< default}}
+
+{{#post}}
+<article class="post">
+  <header style="margin-bottom: 2rem; border-bottom: 2px solid #aaa; padding-bottom: 1rem;">
+    <h1 style="font-size: 28px; font-weight: 700; margin: 0 0 0.5rem; letter-spacing: -0.5px; color: #111;">{{title}}</h1>
+    <div class="meta" style="font-size: 14px; color: #777;">
+        {{date format="D. MMMM YYYY"}}
+        {{#if tags}}
+            &middot; {{tags separator=", "}}
+        {{/if}}
+    </div>
+  </header>
+
+  {{#if feature_image}}
+  <figure style="margin: 0 0 2rem;">
+      <img src="{{img_url feature_image size="m"}}" alt="{{title}}" style="max-width: 100%; height: auto; border: 1px solid #ddd; box-shadow: 2px 2px 0px rgba(0,0,0,0.1);" />
+      {{#if feature_image_caption}}
+          <figcaption style="text-align: center; font-size: 12px; color: #888; margin-top: 0.5rem; font-style: italic;">{{feature_image_caption}}</figcaption>
+      {{/if}}
+  </figure>
+  {{/if}}
+
+  <div class="gh-content">
+    {{content}}
+  </div>
+
+</article>
+{{/post}}
