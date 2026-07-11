@@ -77,7 +77,7 @@ To package a theme from the source repository yourself:
 
    ```bash
    cd dusk-serif
-   zip -r ../dusk-serif.zip . -x '*.DS_Store'
+   zip -r ../dusk-serif.zip .
    ```
 
 3. In Ghost Admin, open **Settings → Design → Change theme → Upload theme** and select the ZIP.
