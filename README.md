@@ -102,4 +102,4 @@ All themes declare support for Ghost 5.x or newer and have been validated agains
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Theme code is MIT licensed — see [LICENSE](LICENSE). The three cursor files used by Webretro are Creative Commons Attribution assets by Vlasta; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

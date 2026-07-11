@@ -41,10 +41,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 navigator.share({
                     title: document.title,
                     url: url
-                }).catch(console.error);
-            } else {
+                }).catch(error => {
+                    if (error.name !== 'AbortError') {
+                        console.warn('Unable to share this post.', error);
+                    }
+                });
+            } else if (navigator.clipboard) {
                 navigator.clipboard.writeText(url).then(() => {
                     alert('Link copied to clipboard');
+                }).catch(error => {
+                    console.warn('Unable to copy the post URL.', error);
                 });
             }
         });

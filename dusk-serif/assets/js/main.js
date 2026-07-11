@@ -41,6 +41,10 @@
             function updateProgress() {
                 var rect = postContent.getBoundingClientRect();
                 var total = postContent.offsetHeight - window.innerHeight;
+                if (total <= 0) {
+                    bar.style.width = '100%';
+                    return;
+                }
                 var progress = Math.min(Math.max((-rect.top / total) * 100, 0), 100);
                 bar.style.width = progress + '%';
             }
@@ -57,7 +61,11 @@
                 var title = this.getAttribute('data-title');
 
                 if (navigator.share) {
-                    navigator.share({ title: title, url: url });
+                    navigator.share({ title: title, url: url }).catch(function (error) {
+                        if (error.name !== 'AbortError') {
+                            console.warn('Unable to share this post.', error);
+                        }
+                    });
                 } else if (navigator.clipboard) {
                     navigator.clipboard.writeText(url).then(function () {
                         var original = shareBtn.innerHTML;
@@ -65,6 +73,8 @@
                         setTimeout(function () {
                             shareBtn.innerHTML = original;
                         }, 2000);
+                    }).catch(function (error) {
+                        console.warn('Unable to copy the post URL.', error);
                     });
                 }
             });
